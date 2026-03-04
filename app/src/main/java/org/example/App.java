@@ -3,12 +3,65 @@
  */
 package org.example;
 
+import org.example.utils.ArrayUtils;
+
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
+  public String getGreeting() {
+    return "MergeSort Count Demonstration";
+  }
+
+  public static void main(String[] args) {
+    App app = new App();
+    System.out.println(app.getGreeting());
+
+    // Generate a small random array for demonstration
+    int[] data = ArrayUtils.generateRandomArray(10, 1, 100);
+
+    System.out.print("Original array: ");
+    ArrayUtils.printArray(data);
+
+    System.out.println("Attempting to sort the array using MergeSort...");
+
+    try {
+      // Calling MergeSort.sort with a counter
+      long[] cnt = {0};
+      int[] sortedData = MergeSort.sort(data, 0, data.length - 1, cnt);
+
+      if (sortedData != null) {
+        System.out.print("Resulting array: ");
+        ArrayUtils.printArray(sortedData);
+        System.out.println("Inversion count (swaps): " + cnt[0]);
+        System.out.println("Is correctly sorted? " + ArrayUtils.isSorted(sortedData));
+      } else {
+        System.out.println("MergeSort returned null.");
+      }
+    } catch (Exception e) {
+      System.out.println("An error occurred during sorting: " + e.getMessage());
+      e.printStackTrace();
+    } catch (StackOverflowError e) {
+      System.out.println("StackOverflowError: The current MergeSort implementation has recursive issues.");
     }
 
-    public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+    System.out.println("\n--- Additional Demonstration: Direct Merge Call ---");
+    int[] leftArr = { 1, 3, 5, 7 };
+    int[] rightArr = { 2, 4, 6, 8 };
+
+    System.out.print("Left sorted array: ");
+    ArrayUtils.printArray(leftArr);
+    System.out.print("Right sorted array: ");
+    ArrayUtils.printArray(rightArr);
+
+    try {
+      System.out.println("Attempting to merge arrays...");
+      // Using the overloaded merge method that doesn't require a counter parameter
+      int[] merged = MergeSort.merge(leftArr, rightArr);
+      if (merged != null) {
+        System.out.print("Merged array: ");
+        ArrayUtils.printArray(merged);
+      }
+    } catch (Exception e) {
+      System.out.println("An error occurred during merging: " + e.getMessage());
+      e.printStackTrace();
     }
+  }
 }
